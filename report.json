@@ -1,0 +1,316 @@
+{
+ "train_matches": 336,
+ "test_matches": 82,
+ "train_passes": 282003,
+ "test_passes": 65630,
+ "completion_train": 171749,
+ "completion_test": 40976,
+ "completion": {
+  "constant": {
+   "logloss": 0.4534,
+   "auc": 0.5,
+   "brier": 0.1401
+  },
+  "distance only": {
+   "logloss": 0.4421,
+   "auc": 0.5918,
+   "brier": 0.1363
+  },
+  "model": {
+   "logloss": 0.2746,
+   "auc": 0.907,
+   "brier": 0.0874
+  }
+ },
+ "calibration": [
+  [
+   0.323,
+   0.333
+  ],
+  [
+   0.608,
+   0.614
+  ],
+  [
+   0.803,
+   0.777
+  ],
+  [
+   0.905,
+   0.901
+  ],
+  [
+   0.953,
+   0.954
+  ],
+  [
+   0.976,
+   0.98
+  ],
+  [
+   0.987,
+   0.99
+  ],
+  [
+   0.993,
+   0.996
+  ],
+  [
+   0.996,
+   0.999
+  ],
+  [
+   0.998,
+   0.998
+  ]
+ ],
+ "value": {
+  "grid only": {
+   "gain_vs_constant": 9.969,
+   "share_of_xg_in_top10pct": 0.453
+  },
+  "players only, no grid": {
+   "gain_vs_constant": 10.735,
+   "share_of_xg_in_top10pct": 0.449
+  },
+  "grid + players": {
+   "gain_vs_constant": 10.709,
+   "share_of_xg_in_top10pct": 0.452
+  }
+ },
+ "grid_adds_to_players": [
+  -0.026,
+  -0.084,
+  0.029
+ ],
+ "players_add_to_grid": [
+  0.741,
+  0.479,
+  1.019
+ ],
+ "funnel": {
+  "closed": [
+   0.534,
+   18972
+  ],
+  "open": [
+   0.932,
+   63708
+  ],
+  "edge": {
+   "0-2 yards": [
+    0.736,
+    3049
+   ],
+   "2-5 yards": [
+    0.726,
+    2695
+   ],
+   "5-9 yards": [
+    0.726,
+    1306
+   ],
+   "9-14 yards": [
+    0.724,
+    712
+   ],
+   "14-60 yards": [
+    0.742,
+    582
+   ]
+  },
+  "same_gap_near_passer": [
+   0.915,
+   7051
+  ],
+  "same_gap_far": [
+   0.838,
+   330
+  ]
+ },
+ "hold": {
+  "train": 129635,
+  "test": 31073,
+  "test_attacking_half": 15394,
+  "kept_rate": 0.827,
+  "auc": 0.862,
+  "logloss": [
+   0.2744,
+   0.3825
+  ],
+  "kept_promised_vs_got": [
+   [
+    0.542,
+    0.5619
+   ],
+   [
+    0.7296,
+    0.7106
+   ],
+   [
+    0.8839,
+    0.8928
+   ],
+   [
+    0.9674,
+    0.974
+   ],
+   [
+    0.9925,
+    0.9964
+   ]
+  ],
+  "value_promised_vs_got": [
+   [
+    0.0036,
+    0.0044
+   ],
+   [
+    0.0046,
+    0.0049
+   ],
+   [
+    0.0055,
+    0.0055
+   ],
+   [
+    0.0064,
+    0.0057
+   ],
+   [
+    0.0076,
+    0.0073
+   ],
+   [
+    0.0092,
+    0.0126
+   ],
+   [
+    0.0114,
+    0.0096
+   ],
+   [
+    0.0144,
+    0.018
+   ],
+   [
+    0.0185,
+    0.0187
+   ],
+   [
+    0.0332,
+    0.0345
+   ]
+  ]
+ },
+ "shot": {
+  "train": 36902,
+  "test": 1718,
+  "auc_goals": 0.771,
+  "auc_goals_statsbomb": 0.783,
+  "value_promised_vs_got": [
+   [
+    0.021,
+    0.02
+   ],
+   [
+    0.042,
+    0.043
+   ],
+   [
+    0.062,
+    0.061
+   ],
+   [
+    0.097,
+    0.094
+   ],
+   [
+    0.271,
+    0.27
+   ]
+  ],
+  "predicted_goals": 169.3,
+  "goals": 157
+ },
+ "recommendation": {
+  "open_pass": 0.791,
+  "keep_closed": 0.022,
+  "keep_worth_more": 0.187,
+  "of_which_shoot": 0.0019
+ },
+ "outcome_all": {
+  "far from best": 0.00417,
+  "middle": 0.00685,
+  "near best": 0.00961
+ },
+ "outcome_top20": {
+  "far from best": {
+   "net": 0.0137,
+   "n": 2585
+  },
+  "middle": {
+   "net": 0.01873,
+   "n": 2463
+  },
+  "near best": {
+   "net": 0.02726,
+   "n": 2705
+  }
+ },
+ "outcome_top20_diff_ci": [
+  0.00927,
+  0.01804
+ ],
+ "promised_vs_got": [
+  [
+   -0.00074,
+   -0.00095
+  ],
+  [
+   0.00138,
+   0.00046
+  ],
+  [
+   0.00194,
+   0.00118
+  ],
+  [
+   0.00261,
+   0.00297
+  ],
+  [
+   0.00343,
+   0.0036
+  ],
+  [
+   0.00421,
+   0.00428
+  ],
+  [
+   0.00548,
+   0.00558
+  ],
+  [
+   0.00759,
+   0.00829
+  ],
+  [
+   0.01213,
+   0.01301
+  ],
+  [
+   0.0261,
+   0.03052
+  ]
+ ],
+ "kinds": {
+  "Lay-off": 131,
+  "Ball into the box": 94,
+  "Pull-back into the box": 72,
+  "Keep it and shoot": 41,
+  "Forward pass": 39,
+  "Keep the ball": 37,
+  "Switch of play": 25
+ }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The better pass</title>
+<meta name="description" content="Interactive football decision review. Pick a match from Euro 2024 or the Women's Euro 2025, step through the moments where a better decision was open, and see the played pass and the better option, a pass, keeping the ball or a shot, in 3D through the eyes of the player on the ball or from above on a half pitch. Every option is listed with its value. A tactics board lets you drag players and the ball, or change a real situation, and calculates the best decision live, also in 3D. Includes a guess-first mode, a team comparison and the evidence behind the model.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="bar" id="top">
+<div class="brand"><svg viewBox="0 0 26 26" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M5.5 15.5v-5M5.5 6.5V3" stroke="currentColor" stroke-width="2.6"/><path d="M5.5 20.5 22 6" stroke="#f5861f" stroke-width="3.6"/><circle cx="5.5" cy="20.5" r="3.7" fill="currentColor"/></svg>The better pass</div>
+<div class="tabs" role="tablist"><button role="tab" id="m-review" data-v="review">Match review</button><button role="tab" id="m-build" data-v="build">Tactics board</button><button role="tab" data-v="teams">Teams</button><button role="tab" data-v="evidence">Evidence</button></div>
+<div class="claim">Shows coaches the better decision the player had</div>
+<button id="help" type="button">Tutorial</button>
+</header>
+<main>
+<section id="review" class="work" role="tabpanel">
+<div class="play">
+<div class="title"><div aria-live="polite"><h1 id="headline"><span>Loading matches…</span><span>&nbsp;</span></h1><p class="meta" id="where"></p></div>
+<div class="step"><button class="btn icon" id="prev" aria-label="Previous moment"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><span class="meta num" id="count"></span><button class="btn icon" id="next" aria-label="Next moment"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+<div class="tools"><div class="seg views" data-m="review"><button data-e="1" aria-pressed="false">Player’s eyes</button><button data-e="0" aria-pressed="true">From above</button></div><button class="switch" id="quiz" aria-pressed="false">Guess first</button></div>
+<div class="stage" id="rs"><svg id="pitch" viewBox="0 0 80 61" role="img" aria-label="Half pitch with player positions"></svg><button class="tomap" aria-label="Switch to the view from above"></button></div>
+</div>
+<aside class="side"><div id="say"></div><button class="btn" id="edit">Change this on the tactics board</button></aside>
+<nav class="rail" aria-label="Moments">
+<div class="seg wide" id="src"><button data-s="top" aria-pressed="true">Highlights</button><button data-s="match" aria-pressed="false">By match</button></div>
+<div class="field" id="bymatch" hidden><select id="match" aria-label="Match"></select><div class="seg wide" id="side" style="margin:0"></div></div>
+<div class="head"><span>Moment</span><span id="missed">Value missed</span></div><ol class="list" id="list"></ol>
+</nav></section>
+
+<section id="build" class="work" role="tabpanel" hidden>
+<div class="play">
+<div class="title"><div aria-live="polite"><h1 id="bhead"><span>Loading the model…</span><span>&nbsp;</span></h1><p class="meta">Drag players and the ball. The advice updates as you move them.</p></div></div>
+<div class="tools"><div class="seg views" data-m="build"><button data-e="1" aria-pressed="false">Player’s eyes</button><button data-e="0" aria-pressed="true">From above</button></div><button class="switch" id="bquiz" aria-pressed="false">Guess first</button></div>
+<div class="stage" id="bs"><svg id="board" viewBox="0 0 80 61" aria-label="Tactics board, half pitch, attack upwards"><g id="bf"></g><g id="bo" pointer-events="none"></g><g id="bp"></g><g id="bt" pointer-events="none"></g></svg><button class="tomap" aria-label="Switch to the view from above"></button></div>
+<div class="boardtools"><button class="btn" id="addm">Add team-mate</button><button class="btn" id="addo">Add opponent</button><button class="btn" id="del" disabled>Remove</button><button class="btn" id="undo" disabled>Undo</button><button class="btn" id="reset">Start over</button><button class="switch" id="press" aria-pressed="false">Under pressure</button></div>
+</div>
+<aside class="side" id="bsay"></aside>
+<div class="rail"><h3>Saved situations</h3><form id="savef"><input type="text" id="sname" maxlength="40" autocomplete="off" placeholder="Name this one" aria-label="Name this situation"><button class="btn">Save</button></form><ul class="list" id="saved"></ul><p class="meta" id="nosave">Saved in this browser only</p></div>
+</section>
+
+<section id="p-teams" class="page" role="tabpanel" hidden>
+<h1 id="thead">Which teams find the best option</h1><p>How often a team’s pass in a promising situation was among the third closest to the best option</p>
+<div class="seg" id="tc"></div><div class="teams" id="tlist"></div>
+<div class="key meta"><span>Dot: share of situations</span><span>Bar: 80% range</span><span>Vertical line: tournament average</span><span>Orange: whole range above average</span></div>
+</section>
+
+<section id="p-evidence" class="page" role="tabpanel" hidden>
+<h1>Good decisions were followed by about twice the threat</h1><p>Net expected goals in the 15 seconds after 100 passes, by how close the pass came to the best option</p>
+<div class="bars" id="outcome"></div><p class="meta" id="outn" style="margin-top:16px"></p>
+
+<div class="sec"><div><h2>How a decision gets its value</h2><p class="soft">Each option on the pitch is scored the same way, whether it was played or not.</p></div>
+<dl class="rule"><div><dt>Will it arrive?</dt><dd>Distance, opponents near the lane, pressure and the space around the receiver. Learned from 336 matches.</dd></div>
+<div><dt>What is it worth?</dt><dd>Expected goals in the next 15 seconds if the pass arrives.</dd></div>
+<div><dt>What if it fails?</dt><dd>The danger of losing the ball in that spot is subtracted.</dd></div>
+<div><dt>Keep the ball</dt><dd>Has its own value, learned from players who carried it, dribbled or were tackled. Advised when no open pass is on, or when the ball is worth more where it is.</dd></div>
+<div><dt>Shoot</dt><dd>Distance, angle, defenders in the way and the goalkeeper. Only advised from 10 expected goals per 100 upwards, so not for speculative efforts.</dd></div></dl></div>
+
+<div class="sec"><div><h2>When a lane is closed</h2><p class="soft">When an opponent stands inside the funnel. Close to the passer there is no time to react, further away there is time to run to the ball. A pass into a closed lane is never recommended, even if the alternative is a simple ball back.</p><p class="meta" id="lane"></p></div><svg class="fun" id="fun" viewBox="0 0 60 24" role="img" aria-label="Funnel from the passer to the receiver. An opponent two yards beside the lane is outside the funnel near the passer and inside it further away."></svg></div>
+
+<div class="sec"><div><h2>Checked on matches the model never saw</h2><p class="soft">Trained on matches up to May 2024, tested on Euro 2024 and the Women’s Euro 2025.</p></div><table id="checks"></table></div>
+
+<div class="sec"><div><h2>Player positions beat zones</h2><p class="soft">Classic threat maps give each zone of the pitch a fixed value. Seeing where the players stand predicts danger better, and adding the zones on top brings no measurable gain.</p></div><table id="grid"></table></div>
+
+<div class="sec"><div><h2>What it cannot tell you</h2></div><ul class="lim">
+<li>Only players inside the camera frame are considered. Some options stay unseen.</li>
+<li>The comparison at the top is an association. It does not prove that the other pass would have worked.</li>
+<li>Body shape, ball height, speed and direction of runs and what the passer could see are not in the data. A clear chance on paper can be hard to shoot from in reality.</li>
+<li>The 3D view uses the recorded positions. Heights, poses and facing are drawn generically.</li>
+<li>Value is counted over 15 seconds, so a calm pass that keeps the ball gets little credit.</li>
+<li>For failed passes the intended receiver is inferred from the direction of the ball.</li>
+<li>Chips over a defender are not judged separately. Headers, flicks and set pieces are left out.</li>
+<li>In match review, keeping or shooting is only suggested when the player had the ball under control.</li>
+<li>Situations you build are most reliable when they look like real play, with both teams filled in around the ball.</li></ul></div>
+</section>
+</main>
+<footer><span>Built by <a href="https://github.com/pascal-fro" target="_blank" rel="noopener">pascal-fro</a> with open data from</span><img src="statsbomb.png" alt="StatsBomb" width="140" height="28"></footer>
+<dialog id="tour" aria-labelledby="tt" aria-describedby="tx"><div class="spot"></div><div class="bubble"><i></i><p class="meta num" id="tn"></p><h2 id="tt"></h2><p id="tx"></p><div class="acts"><button id="tskip" type="button">Skip</button><button class="btn" id="tback" type="button">Back</button><button class="btn main" id="tnext" type="button">Next</button></div></div></dialog>
+<script src="model.js"></script><script src="pitch3d.js"></script><script src="app.js"></script></body></html>
